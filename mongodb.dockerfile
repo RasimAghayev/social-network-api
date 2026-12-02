@@ -2,7 +2,7 @@
 #
 # The service builds from this file instead of pointing at a registry image
 # (R91). The base image is pinned by digest.
-FROM mongo:9@sha256:452bdaf2127b8ff851e31410a267809b9829eded219979f2210e7c7efb85a058
+FROM mongo:9@sha256:f3ab7aaf2a3e69494655e418eb450569a0bb6a1a913c3dc624245a0000bfaf4b
 
 # The database files live in /data/db, which the compose stack mounts from
 # var/mongo. The permissions of that directory are set on the host side.
