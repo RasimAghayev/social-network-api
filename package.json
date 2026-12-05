@@ -26,9 +26,9 @@
     "express-validator": "^7.0.1",
     "gravatar": "^1.8.2",
     "jsonwebtoken": "^9.0.1",
-    "mongoose": "^9.0.0"
+    "mongoose": "^9.12.2"
   },
   "devDependencies": {
-    "eslint": "^10.0.0"
+    "eslint": "^10.16.0"
   }
 }
