@@ -26,3 +26,10 @@ config/default.json
 # Runtime state of the compose stack (R92). The local environment file and
 # the database data live here.
 var/
+
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
