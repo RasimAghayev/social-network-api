@@ -1,0 +1,59 @@
+stages:
+  - test
+  - lint
+  - audit
+  - build
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+
+.docker-before-script: &docker-before-script
+  - apk add --no-cache docker-cli docker-compose
+  - docker version
+  - docker-compose version
+
+test:
+  stage: test
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - mkdir -p var
+    - cp .env.example var/.env
+    - docker compose build test
+    - docker compose --profile test run --rm test
+
+lint:
+  stage: lint
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - docker compose build lint
+    - docker compose --profile test run --rm lint
+  allow_failure: true
+
+audit:
+  stage: audit
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - docker compose build test
+    - docker compose --profile test run --rm --entrypoint npm test audit --audit-level=high
+  allow_failure: true
+
+build:
+  stage: build
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - docker compose build app
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master" || $CI_COMMIT_BRANCH == "test"
