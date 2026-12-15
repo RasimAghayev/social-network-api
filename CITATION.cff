@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "social-network-api"
+abstract: "Node/Express/MongoDB social network REST API (MERN backend): User auth (JWT bcrypt), Profile CRUD + experience/education, Posts stub; Docker Compose (app, mongo, test, lint), Node test runner, ESLint, config via config/ + env, secrets never committed; React/Redux frontend exists on Section-5..Section-9 branches only "
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/social-network-api"
+license: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/licenses/licenses#get-the-license-for-a-repository","status":"404"}
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
