@@ -4,16 +4,19 @@
 # repository. Every bind mount of the compose stack lives under var/ (R92).
 #
 # The base image is pinned by digest: the lock file is resolved against
-# Node.js 22, and a floating tag would let the runtime drift away from the
+# Node.js 26, and a floating tag would let the runtime drift away from the
 # platform the lock file was built for.
-FROM node:22-alpine@sha256:0a7108bf6c7bf5de370ffb1a3ed6be93d405b43ff159f681a8d18c0e2bc2e402 AS deps
+FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS deps
 
 WORKDIR /app
 
 # The lock file alone decides the dependency tree, so it is copied on its own
 # and the layer is reused whenever only the application code changes.
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# BuildKit cache mount: the npm cache survives across builds so a dependency
+# tree that did not change is reinstalled from cache instead of the network.
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --no-audit --no-fund
 
 
 FROM deps AS prod-deps

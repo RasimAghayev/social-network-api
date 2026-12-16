@@ -11,6 +11,10 @@ npm-debug.log*
 config/local.json
 config/production.json
 
+# IDE / editor artifacts are never committed.
+.vscode/
+.idea/
+
 # Environment files. `.env.example` is the tracked template.
 .env
 .env.*
