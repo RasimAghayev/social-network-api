@@ -4,7 +4,7 @@
 # repository. Every bind mount of the compose stack lives under var/ (R92).
 #
 # The base image is pinned by digest: the lock file is resolved against
-# Node.js 22, and a floating tag would let the runtime drift away from the
+# Node.js 26, and a floating tag would let the runtime drift away from the
 # platform the lock file was built for.
 FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS deps
 

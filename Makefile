@@ -36,7 +36,6 @@ DOCKER := docker
 
 IMAGE_APP     := $(COMPOSE_PROJECT_NAME)-app
 IMAGE_TEST    := $(COMPOSE_PROJECT_NAME)-test
-IMAGE_RUNTIME := $(COMPOSE_PROJECT_NAME)-runtime
 
 .PHONY: build test verify up run down lint format shell logs migrate seed security clean clean-volumes help
 
@@ -82,7 +81,7 @@ seed: ## No seed script in this repo.
 	@exit 0
 
 security: build ## Scan the runtime image (docker scout) and audit dependencies (npm audit).
-	$(DOCKER) scout cves $(IMAGE_RUNTIME) || true
+	$(DOCKER) scout cves $(IMAGE_APP)
 	$(COMPOSE) --profile test run --rm --entrypoint npm test audit --audit-level=high
 
 clean: ## Stop containers and remove images for this project (volumes and var/ state kept).

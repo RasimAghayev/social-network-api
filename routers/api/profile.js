@@ -168,8 +168,8 @@ router.get('/user/:user_id', async (req, res) => {
 
 router.delete('/', auth, async (req, res) => {
   try {
-    await Profile.findOneAndRemove({ user: req.user.id });
-    await User.findByIdAndRemove({ _id: req.user.id });
+    await Profile.findOneAndDelete({ user: req.user.id });
+    await User.findByIdAndDelete(req.user.id);
 
     res.json({ msg: 'User deleted.' });
   } catch (err) {

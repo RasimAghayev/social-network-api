@@ -8,7 +8,7 @@ Thank you for helping. This repository follows one fixed branch flow; please rea
 dependabot/* | renovate/*  →  preview
 ```
 - Every change starts with an **issue**. Branch name: `<type>/<issue-number>-<short-slug>`, where `<type>` is one of
-  `feat fix chore docs test refactor perf ci build style security`.
+  `feat fix chore docs test refactor perf ci build style security sync` (`sync/*` is used by the back-merge automation).
 - Open the PR against **`test`**, with `Closes #<issue>` in the description. It is squash-merged when all checks are green.
 - `test → preview` and `preview → main` are release PRs made by the maintainer with merge commits.
 - Never push directly to `test`, `preview` or `main`, and never force-push them.
@@ -26,3 +26,11 @@ Bugs: open an issue with the bug form. Security vulnerabilities: **do not** open
 
 By contributing you agree that your contributions are licensed under the repository's license and that you follow the
 [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Local secret-scan hook
+Enable the repository hooks once per clone:
+```
+git config core.hooksPath .githooks
+```
+The `pre-commit` hook runs `gitleaks protect` on staged changes. If `gitleaks` is not installed it prints a warning and
+lets the commit through; the `security` workflow still scans every push and pull request.

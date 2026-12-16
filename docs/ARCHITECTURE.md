@@ -16,7 +16,7 @@ Backend-only REST API (Node.js/Express, MongoDB/Mongoose) for a social-network c
 MongoDB stores users/profiles (and related subdocuments). JWT for auth. Gravatar for avatar derivation. No external paid/third-party APIs beyond those libraries/services implied.
 
 ## Runtime/deployment
-Docker: deps/prod-deps/test/runtime stages on `node:22-alpine` (digest-pinned), non-root runtime, healthcheck probing `/`, baked-in source. Compose: `app` + `mongo` (+ test/lint profiles), env from `var/.env` (R92-style layout), resource limits, health-gated dependency.
+Docker: deps/prod-deps/test/runtime stages on `node:26-alpine` (digest-pinned), non-root runtime, healthcheck probing `/`, baked-in source. Compose: `app` + `mongo` (+ test/lint profiles), env from `var/.env` (R92-style layout), resource limits, health-gated dependency.
 
 ## Boundaries
 Simple layered-by-concern Express app (routes → middleware/models/config/utils). No DDD/CQRS/EDA; complexity does not justify heavier patterns.
