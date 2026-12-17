@@ -6,7 +6,7 @@
 # The base image is pinned by digest: the lock file is resolved against
 # Node.js 22, and a floating tag would let the runtime drift away from the
 # platform the lock file was built for.
-FROM node:26-alpine@sha256:8996bb5821d62a8fd9bb27c1cb07462f3fdce6e47d640c6a881ead0b064ce216 AS deps
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS deps
 
 WORKDIR /app
 
