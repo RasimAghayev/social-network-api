@@ -3,9 +3,9 @@ const { ConfigurationError, getMongoUri, redact } = require('./secrets');
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(getMongoUri(), {
-      useNewUrlParser: true,
-    });
+    // The MongoDB driver 7 used by Mongoose 9 rejects the legacy
+    // useNewUrlParser option, so the connection takes no options.
+    await mongoose.connect(getMongoUri());
     console.log('MongoDB Connected..');
   } catch (err) {
     if (err instanceof ConfigurationError) {
