@@ -3,7 +3,10 @@ process.env.JWT_SECRET = 'a-secret-that-only-exists-in-the-test-suite';
 const test = require('node:test');
 const assert = require('node:assert');
 const express = require('express');
+const jwt = require('jsonwebtoken');
 
+const Profile = require('../models/Profile');
+const User = require('../models/User');
 const auth = require('../middleware/auth');
 const profileRouter = require('../routers/api/profile');
 const {
@@ -57,6 +60,48 @@ test('deleting a profile without a token is refused', async () => {
 
     assert.strictEqual(response.status, 401);
     await response.text();
+  } finally {
+    await stopServer(server);
+  }
+});
+
+test('deleting a profile removes the profile and the user with the current Mongoose API', async (t) => {
+  const userId = '64b7f0c2a1b2c3d4e5f60718';
+  const deletedProfiles = [];
+  const deletedUsers = [];
+
+  // Mongoose 9 dropped findOneAndRemove and findByIdAndRemove, so the route
+  // must call the *Delete variants. The stubs keep the suite free of a database.
+  t.mock.method(Profile, 'findOneAndDelete', async (filter) => {
+    deletedProfiles.push(filter);
+    return null;
+  });
+  t.mock.method(User, 'findByIdAndDelete', async (id) => {
+    deletedUsers.push(id);
+    return null;
+  });
+
+  const token = jwt.sign({ user: { id: userId } }, process.env.JWT_SECRET, {
+    algorithm: 'HS256',
+  });
+
+  const app = express();
+  app.use(express.json());
+  app.use('/api/profile', profileRouter);
+
+  const server = await startServer(app);
+
+  try {
+    const { port } = server.address();
+    const response = await fetch(`http://127.0.0.1:${port}/api/profile`, {
+      method: 'DELETE',
+      headers: { 'x-api-token': token },
+    });
+
+    assert.strictEqual(response.status, 200);
+    assert.deepStrictEqual(await response.json(), { msg: 'User deleted.' });
+    assert.deepStrictEqual(deletedProfiles, [{ user: userId }]);
+    assert.deepStrictEqual(deletedUsers, [userId]);
   } finally {
     await stopServer(server);
   }
